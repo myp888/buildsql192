@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  sqlserver:
+    image: my-mssql2019
+    container_name: sql2019
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "Strong@Passw0rd"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql2019data:/var/opt/mssql
+    restart: unless-stopped
+
+volumes:
+  sql2019data:
